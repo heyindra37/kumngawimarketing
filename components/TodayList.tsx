@@ -1,7 +1,7 @@
 "use client";
 
 import { PatientEntry } from "@/types";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { useState } from "react";
 
 interface Props {
@@ -14,7 +14,7 @@ export default function TodayList({ entries, onDelete }: Props) {
 
   const handleDelete = async (id: string) => {
     setDeletingId(id);
-    await supabase.from("patient_entries").delete().eq("id", id);
+    await getSupabase().from("patient_entries").delete().eq("id", id);
     setDeletingId(null);
     onDelete();
   };

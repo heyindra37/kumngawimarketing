@@ -1,7 +1,9 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import { useEffect, useState, useCallback } from "react";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { SOURCES, PatientEntry } from "@/types";
 import MonthFilter from "@/components/MonthFilter";
 import RekapChart from "@/components/RekapChart";
@@ -19,7 +21,7 @@ export default function RekapPage() {
     const startDate = `${year}-${String(month).padStart(2, "0")}-01`;
     const endDate = new Date(year, month, 0).toISOString().split("T")[0];
 
-    const { data } = await supabase
+    const { data } = await getSupabase()
       .from("patient_entries")
       .select("*")
       .gte("entry_date", startDate)

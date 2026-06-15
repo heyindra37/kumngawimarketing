@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { SOURCES } from "@/types";
 
 interface Props {
@@ -36,7 +36,7 @@ export default function InputForm({ onSuccess }: Props) {
     setLoading(true);
     const today = new Date().toISOString().split("T")[0];
 
-    const { error: dbError } = await supabase.from("patient_entries").insert({
+    const { error: dbError } = await getSupabase().from("patient_entries").insert({
       entry_date: today,
       patient_number: parseInt(patientNumber),
       sources: selectedSources,

@@ -1,9 +1,11 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import { useEffect, useState, useCallback } from "react";
 import InputForm from "@/components/InputForm";
 import TodayList from "@/components/TodayList";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { PatientEntry } from "@/types";
 
 export default function Home() {
@@ -12,7 +14,7 @@ export default function Home() {
 
   const fetchToday = useCallback(async () => {
     const today = new Date().toISOString().split("T")[0];
-    const { data } = await supabase
+    const { data } = await getSupabase()
       .from("patient_entries")
       .select("*")
       .eq("entry_date", today)
